@@ -3,11 +3,11 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 记昨日书
-subtitle: '忙碌把时光缩短, 苦难把岁月拉长'
-description: ''
+title: 掩门小院
+subtitle: ''
+description: '一个低时效性的树洞'
 keywords:
-author: xbmlz
+author: mhyc133
 language: zh
 timezone: ''
 
@@ -101,25 +101,25 @@ theme: maple
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: 'baidu_url_submitter'
+#deploy:
+#  type: 'baidu_url_submitter'
 
 marked:
   prependRoot: true
   postAsset: true
 
 # sitemap
-sitemap:
-  path: 
-    - sitemap.xml
-    - sitemap.txt
-baidusitemap:
-  path: baidusitemap.xml
-baidu_url_submit:
-  count: 100
-  host: https://xbmlz.github.io/
-  token: 414de38fVwHvxWpL
-  path: baidu_urls.txt
+#sitemap:
+#  path: 
+#    - sitemap.xml
+#    - sitemap.txt
+#baidusitemap:
+#  path: baidusitemap.xml
+#baidu_url_submit:
+#  count: 100
+#  host: https://xbmlz.github.io/
+#  token: 414de38fVwHvxWpL
+#  path: baidu_urls.txt
 
 # feed
 feed:

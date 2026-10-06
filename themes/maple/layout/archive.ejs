@@ -18,13 +18,20 @@
     <% } %>
   </div>
   <% var last_year = ''; %>
+  <% var last_month = ''; %>
   <% page.posts.each(function (post, index) { %>
     <% var cur_year = post.date.year(); %>
+	<% var cur_month = post.date.month(); %>
     <% if(last_year !== cur_year){ %>
       <div class="relative pointer-events-none">
         <span class="text-9xl opacity-10 absolute -left-11 -top-6 font-bold"><%- cur_year %></span>
       </div>
+	<% if(last_month !== cur_month){ %>
+	  <div class="relative pointer-events-none">
+	    <span class="text-[4rem] opacity-10 absolute -left-11 -top-6 font-bold"><%- cur_month %>月</span>
+	  </div>
     <% last_year = cur_year; } %>
+	<% last_month = cur_month; } %>
     <a style="<%- '--stagger:' + index %>" href="<%- url_for(post.path) %>" data-animate>
       <header>
         <h2 class="font-bold text-xl">
