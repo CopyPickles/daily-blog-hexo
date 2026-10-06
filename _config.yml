@@ -109,17 +109,17 @@ marked:
   postAsset: true
 
 # sitemap
-#sitemap:
-#  path: 
-#    - sitemap.xml
-#    - sitemap.txt
-#baidusitemap:
-#  path: baidusitemap.xml
-#baidu_url_submit:
-#  count: 100
-#  host: https://xbmlz.github.io/
-#  token: 414de38fVwHvxWpL
-#  path: baidu_urls.txt
+sitemap:
+  path: 
+    - sitemap.xml
+    - sitemap.txt
+baidusitemap:
+  path: baidusitemap.xml
+baidu_url_submit:
+  count: 0
+  host: https://xbmlz.github.io/
+  token: 414de38fVwHvxWpL
+  path: baidu_urls.txt
 
 # feed
 feed:

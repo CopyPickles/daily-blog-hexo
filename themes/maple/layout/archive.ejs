@@ -26,11 +26,13 @@
       <div class="relative pointer-events-none">
         <span class="text-9xl opacity-10 absolute -left-11 -top-6 font-bold"><%- cur_year %></span>
       </div>
+	<% } %>
+	<% last_year = cur_year; } %>
 	<% if(last_month !== cur_month){ %>
 	  <div class="relative pointer-events-none">
 	    <span class="text-[4rem] opacity-10 absolute -left-11 -top-6 font-bold"><%- cur_month %>月</span>
 	  </div>
-    <% last_year = cur_year; } %>
+	<% } %>
 	<% last_month = cur_month; } %>
     <a style="<%- '--stagger:' + index %>" href="<%- url_for(post.path) %>" data-animate>
       <header>
