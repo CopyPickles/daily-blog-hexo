@@ -138,7 +138,7 @@ function registerCopyCode() {
 
 // collapsible post content on the homepage
 function registerPostExpand() {
-  const MAX_LINES = 6;
+  const MAX_LINES = 4;
   const $contents = $(".home-post-content");
   if (!$contents.length) {
     return;
