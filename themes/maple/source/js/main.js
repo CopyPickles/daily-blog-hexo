@@ -136,9 +136,73 @@ function registerCopyCode() {
   });
 }
 
+// collapsible post content on the homepage
+function registerPostExpand() {
+  const MAX_LINES = 6;
+  const $contents = $(".home-post-content");
+  if (!$contents.length) {
+    return;
+  }
+
+  const lineHeightOf = function (el) {
+    const style = window.getComputedStyle(el);
+    let lineHeight = parseFloat(style.lineHeight);
+    if (!lineHeight || isNaN(lineHeight)) {
+      lineHeight = parseFloat(style.fontSize) * 1.5;
+    }
+    return lineHeight;
+  };
+
+  const setup = function ($content) {
+    const el = $content[0];
+    const $btn = $content.siblings(".expand-btn");
+    // expand to measure the natural height
+    el.classList.remove("expanded");
+    el.style.maxHeight = "none";
+    const maxHeight = lineHeightOf(el) * MAX_LINES;
+    if (el.scrollHeight > maxHeight + 1) {
+      el.style.maxHeight = `${maxHeight}px`;
+      $btn.text($btn.data("expand")).removeClass("hidden");
+    } else {
+      el.style.maxHeight = "none";
+      $btn.addClass("hidden");
+    }
+  };
+
+  const refresh = function () {
+    $contents.each(function () {
+      setup($(this));
+    });
+  };
+
+  refresh();
+  $(window).on("load", refresh);
+
+  let resizeTimer = null;
+  $(window).on("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refresh, 200);
+  });
+
+  $(".expand-btn").on("click", function () {
+    const $btn = $(this);
+    const $content = $btn.siblings(".home-post-content");
+    const el = $content[0];
+    const isExpanded = el.classList.toggle("expanded");
+    if (isExpanded) {
+      el.style.maxHeight = `${el.scrollHeight}px`;
+      $btn.text($btn.data("collapse"));
+    } else {
+      el.style.maxHeight = `${lineHeightOf(el) * MAX_LINES}px`;
+      $btn.text($btn.data("expand"));
+    }
+  });
+}
+
 $(document).ready(function () {
   registerMobileMenu();
   registerGoTop();
+  registerPostExpand();
   if ($("#article-title").length > 0) {
     registerHeaderPageTitle();
     registerCopyCode();

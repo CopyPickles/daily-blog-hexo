@@ -35,27 +35,35 @@
 	  </div>
 	<% last_month = cur_month; } %>
 
-    <a style="<%- '--stagger:' + index %>" href="<%- url_for(post.path) %>" data-animate>
-      <header>
-        <h2 class="font-bold text-xl">
-          <%- post.title %>
-        </h2>
-      </header>
-      <section class="text-gray-400 my-2 text-sm time">
-        <p class="line-clamp-4">
-          <% if (post.excerpt) { %>
-            <div class="py-2">
-              <%- post.excerpt %>
-            </div>
-          <% } %>
-        </p>
-        <p class="line-clamp-4">
-          <%- date(post.date, 'MMM DD') %>
-          ·
-          <%= min2read(post.content) %> min
-        </p>
-      </section>
-    </a>
+    <div class="post-item">
+      <a style="<%- '--stagger:' + index %>" href="<%- url_for(post.path) %>" data-animate>
+        <header>
+          <h2 class="font-bold text-xl">
+            <%- post.title %>
+          </h2>
+        </header>
+        <section class="text-gray-400 my-2 text-sm time">
+          <p class="line-clamp-4">
+            <% if (post.excerpt) { %>
+              <div class="py-2">
+                <%- post.excerpt %>
+              </div>
+            <% } %>
+          </p>
+          <p class="line-clamp-4">
+            <%- date(post.date, 'MMM DD') %>
+          </p>
+        </section>
+      </a>
+      <% if (is_home() && post.content) { %>
+        <div class="post-expandable">
+          <div class="home-post-content"><%- post.content %></div>
+          <button type="button" class="expand-btn hidden" data-expand="<%= __('expand') %>" data-collapse="<%= __('collapse') %>"><%= __('expand') %></button>
+        </div>
+      <% } %>
+    </div>
   <% }) %>
+
+  <%- partial('_partial/paginator') %>
 
 </section>

@@ -120,3 +120,69 @@ a:hover
 .dark::view-transition-new(root)
   z-index: 1
 
+.pagination
+  a,
+  span
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    min-width: 2rem
+    height: 2rem
+    padding: 0 0.6rem
+    border-radius: 0.375rem
+    color: #6b7280
+    transition: color 0.2s, background-color 0.2s
+
+  a:hover
+    color: #de7441
+    background-color: rgba(222, 116, 65, 0.1)
+
+  .current
+    color: #fff
+    background-color: #de7441
+
+  .space
+    color: #9ca3af
+
+html.dark .pagination
+  a,
+  span
+    color: #a1a1aa
+
+  a:hover
+    color: #de7441
+    background-color: rgba(222, 116, 65, 0.15)
+
+.post-expandable
+  position: relative
+
+.home-post-content
+  position: relative
+  overflow: hidden
+  max-height: 9rem
+  color: #4b5563
+  font-size: 0.875rem
+  line-height: 1.5rem
+  transition: max-height 0.35s ease
+
+html.dark .home-post-content
+  color: #d1d5db
+
+.expand-btn
+  display: inline-block
+  margin-top: 0.5rem
+  padding: 0
+  border: none
+  background: none
+  color: #de7441
+  font-size: 0.875rem
+  cursor: pointer
+
+.post-item + .post-item
+  margin-top: 0.75rem
+  padding-top: 1.25rem
+  border-top: 1px solid rgba(156, 163, 175, 0.2)
+
+html.dark .post-item + .post-item
+  border-top-color: rgba(255, 255, 255, 0.15)
+
