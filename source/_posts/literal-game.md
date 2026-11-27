@@ -1,7 +1,8 @@
 ---
 title: 和好友共写一个词
 date: 2026-11-28 01:43:04
-tags:
+tags: 日常
+categories: 日常
 ---
 
 ![1.png](1.png)
