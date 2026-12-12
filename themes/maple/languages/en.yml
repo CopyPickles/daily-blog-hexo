@@ -19,3 +19,14 @@ category: Category
 tag: Tag
 expand: Expand
 collapse: Collapse
+status: Status
+status_subtitle: Rate each day from
+status_all: All time
+status_year: This year
+status_month: This month
+status_average: Avg
+status_most_ranked: Most common
+status_days: days
+status_rank: Rating
+status_weekdays: Mon Tue Wed Thu Fri Sat Sun
+status_empty: No records yet. Add entries in source/_data/status.yml.

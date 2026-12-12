@@ -1,0 +1,15 @@
+# Daily status ratings.
+# Add one entry per day. The key is the date (keep the quotes) and the value
+# can be a plain number from -5 to 5, or an object with an optional message:
+#
+# "2026-12-14":
+#   rank: 3
+#   message: A short note about the day.
+#
+# "2026-12-15": -1
+#
+# The example entries below can be removed or replaced.
+
+"2026-12-13":
+  rank: -2
+  message: 没习惯咕嘟，却习惯了咕嘟

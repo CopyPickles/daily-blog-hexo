@@ -19,3 +19,14 @@ category: 目录
 tag: 标签
 expand: 展开
 collapse: 收起
+status: 每日心情
+status_subtitle: 心中的情感该如何观测呢
+status_all: 全部
+status_year: 今年
+status_month: 本月
+status_average: 平均
+status_most_ranked: 众数
+status_days: 天
+status_rank: 评分
+status_weekdays: Mon Tue Wed Thu Fri Sat Sun
+status_empty: 暂无记录，请在 source/_data/status.yml 中添加。

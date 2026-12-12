@@ -1,6 +1,7 @@
 # Header
 nav:
   Posts: /archives
+  Status: /status
   Categories: /category
   Tags: /tag
 

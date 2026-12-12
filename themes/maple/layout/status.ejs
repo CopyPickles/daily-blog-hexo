@@ -1,0 +1,214 @@
+<%
+var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+var clampRank = function (n) { return Math.max(-5, Math.min(5, Math.round(n))); };
+var formatAvg = function (n) {
+  if (n === null) return '—';
+  var value = n.toFixed(1);
+  return n > 0 ? '+' + value : value;
+};
+
+var raw = (site.data && site.data.status) || {};
+var entries = [];
+var months = {};
+var monthOrder = [];
+
+var ensureMonth = function (year, month) {
+  var key = year + '-' + pad(month);
+  if (!months[key]) {
+    months[key] = { year: year, month: month, days: {} };
+    monthOrder.push(key);
+  }
+  return months[key];
+};
+
+var parseKey = function (key) {
+  if (key instanceof Date && !isNaN(key.getTime())) {
+    return { y: key.getUTCFullYear(), m: key.getUTCMonth() + 1, d: key.getUTCDate() };
+  }
+  var match = String(key).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (!match) return null;
+  return { y: Number(match[1]), m: Number(match[2]), d: Number(match[3]) };
+};
+
+Object.keys(raw).forEach(function (key) {
+  var date = parseKey(key);
+  if (!date) return;
+
+  var value = raw[key];
+  var entry = null;
+  if (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '' && !isNaN(value))) {
+    entry = { rank: clampRank(Number(value)), message: '' };
+  } else if (value && typeof value === 'object') {
+    var rank = Number(value.rank);
+    if (isNaN(rank)) return;
+    entry = {
+      rank: clampRank(rank),
+      message: value.message != null ? String(value.message) : ''
+    };
+  }
+  if (!entry) return;
+
+  entry.date = date;
+  ensureMonth(date.y, date.m).days[date.d] = entry;
+  entries.push(entry);
+});
+
+var today = new Date();
+var curYear = today.getFullYear();
+var curMonth = today.getMonth() + 1;
+ensureMonth(curYear, curMonth);
+
+monthOrder.sort(function (a, b) {
+  var pa = months[a], pb = months[b];
+  return pb.year - pa.year || pb.month - pa.month;
+});
+
+var averageOf = function (list) {
+  if (!list.length) return null;
+  var sum = 0;
+  list.forEach(function (entry) { sum += entry.rank; });
+  return sum / list.length;
+};
+
+var allAvg = averageOf(entries);
+var yearEntries = entries.filter(function (entry) { return entry.date.y === curYear; });
+var monthEntries = entries.filter(function (entry) {
+  return entry.date.y === curYear && entry.date.m === curMonth;
+});
+var yearAvg = averageOf(yearEntries);
+var monthAvg = averageOf(monthEntries);
+
+var counts = {};
+entries.forEach(function (entry) {
+  counts[entry.rank] = (counts[entry.rank] || 0) + 1;
+});
+var modeRank = null;
+var modeCount = 0;
+Object.keys(counts).forEach(function (key) {
+  var rank = Number(key);
+  var count = counts[key];
+  if (count > modeCount || (count === modeCount && (modeRank === null || rank > modeRank))) {
+    modeRank = rank;
+    modeCount = count;
+  }
+});
+
+var colorFor = function (rank) {
+  var palette = {
+    '5': ['#c2410c', '#ffffff'],
+    '4': ['#ea580c', '#ffffff'],
+    '3': ['#f97316', '#ffffff'],
+    '2': ['#fdba74', '#7c2d12'],
+    '1': ['#ffedd5', '#9a3412'],
+    '0': ['#e5e7eb', '#4b5563'],
+    '-1': ['#fee2e2', '#991b1b'],
+    '-2': ['#fecaca', '#991b1b'],
+    '-3': ['#fca5a5', '#7f1d1d'],
+    '-4': ['#ef4444', '#ffffff'],
+    '-5': ['#b91c1c', '#ffffff']
+  };
+  return palette[String(rank)] || palette['0'];
+};
+
+var monthAverage = function (month) {
+  var list = Object.keys(month.days).map(function (day) { return month.days[day]; });
+  return averageOf(list);
+};
+
+var weekdays = __('status_weekdays').split(' ');
+%>
+<section class="px-6 max-w-prose mx-auto gap-10 grid grid-cols-1 mt-6">
+  <div class="flex flex-col h-40 items-center justify-center">
+    <h1 class="site-title text-4xl leading-relaxed"><%= __('status') %></h1>
+    <p class="text-gray-500 mt-2"><%= __('status_subtitle') %></p>
+  </div>
+
+  <% if (!entries.length) { %>
+    <p class="text-center text-sm text-gray-400"><%= __('status_empty') %></p>
+  <% } %>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="rounded-lg border border-gray-200 dark:border-zinc-700 p-4">
+      <p class="text-xs text-gray-400"><%= __('status_all') %></p>
+      <p class="text-2xl font-bold mt-1"><%= formatAvg(allAvg) %></p>
+      <p class="text-xs text-gray-400"><%= entries.length %> <%= __('status_days') %></p>
+    </div>
+    <div class="rounded-lg border border-gray-200 dark:border-zinc-700 p-4">
+      <p class="text-xs text-gray-400"><%= __('status_year') %> · <%= curYear %></p>
+      <p class="text-2xl font-bold mt-1"><%= formatAvg(yearAvg) %></p>
+      <p class="text-xs text-gray-400"><%= yearEntries.length %> <%= __('status_days') %></p>
+    </div>
+    <div class="rounded-lg border border-gray-200 dark:border-zinc-700 p-4">
+      <p class="text-xs text-gray-400"><%= __('status_month') %> · <%= curYear %>-<%= pad(curMonth) %></p>
+      <p class="text-2xl font-bold mt-1"><%= formatAvg(monthAvg) %></p>
+      <p class="text-xs text-gray-400"><%= monthEntries.length %> <%= __('status_days') %></p>
+    </div>
+    <div class="rounded-lg border border-gray-200 dark:border-zinc-700 p-4">
+      <p class="text-xs text-gray-400"><%= __('status_most_ranked') %></p>
+      <% if (modeRank !== null) { var modeColor = colorFor(modeRank); %>
+        <p class="text-2xl font-bold mt-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded text-base" style="background-color: <%- modeColor[0] %>; color: <%- modeColor[1] %>;"><%= modeRank %></span>
+        </p>
+        <p class="text-xs text-gray-400"><%= modeCount %> <%= __('status_days') %></p>
+      <% } else { %>
+        <p class="text-2xl font-bold mt-1">—</p>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-10">
+    <% var lastYear = ''; %>
+    <% monthOrder.forEach(function (key) {
+      var month = months[key];
+      if (String(month.year) !== lastYear) {
+    %>
+      <div class="relative pointer-events-none">
+        <span class="text-9xl opacity-5 absolute -left-11 -top-6 font-bold"><%= month.year %></span>
+      </div>
+    <% lastYear = String(month.year); } %>
+      <div class="status-month">
+        <div class="relative pointer-events-none">
+          <span class="text-[4rem] opacity-10 absolute -left-5 -top-6 font-bold"><%= month.month %>月</span>
+        </div>
+        <div class="flex items-baseline justify-end mb-2">
+          <span class="text-xs text-gray-400"><%= __('status_average') %> <%= formatAvg(monthAverage(month)) %></span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 mb-1">
+          <% weekdays.forEach(function (weekday) { %>
+            <div class="text-center text-[10px] text-gray-400"><%= weekday %></div>
+          <% }) %>
+        </div>
+        <div class="grid grid-cols-7 gap-1">
+          <%
+          var firstWeekday = new Date(Date.UTC(month.year, month.month - 1, 1)).getUTCDay();
+          var offset = (firstWeekday + 6) % 7;
+          var daysInMonth = new Date(Date.UTC(month.year, month.month, 0)).getUTCDate();
+          for (var blank = 0; blank < offset; blank++) { %>
+            <div class="aspect-square"></div>
+          <% }
+          for (var day = 1; day <= daysInMonth; day++) {
+            var entry = month.days[day];
+            if (entry) {
+              var color = colorFor(entry.rank);
+          %>
+            <div class="status-day-wrapper aspect-square"<% if (entry.message) { %> tabindex="0"<% } %>>
+              <div class="status-day w-full h-full rounded-full flex flex-col items-center justify-center leading-none" style="background-color: <%- color[0] %>; color: <%- color[1] %>;">
+                <span class="text-[9px] opacity-60"><%= day %></span>
+                <span class="text-sm font-medium"><%= entry.rank %></span>
+              </div>
+              <% if (entry.message) { %>
+                <div class="status-tooltip" role="tooltip">
+                  <p class="whitespace-pre-line"><%= entry.message %></p>
+                </div>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div class="aspect-square rounded-full flex items-center justify-center text-[10px] text-gray-300 dark:text-zinc-600">
+              <%= day %>
+            </div>
+          <% } } %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
