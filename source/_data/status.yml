@@ -10,6 +10,10 @@
 #
 # The example entries below can be removed or replaced.
 
-"2026-12-13":
-  rank: -2
+"2026-12-12":
+  rank: -3
   message: 没习惯咕嘟，却习惯了咕嘟
+
+"2026-12-13":
+  rank: 2
+  message: 连续玩了六个半小时游戏
