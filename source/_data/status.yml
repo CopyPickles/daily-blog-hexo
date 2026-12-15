@@ -11,7 +11,7 @@
 # The example entries below can be removed or replaced.
 
 "2026-12-12":
-  rank: -3
+  rank: -4
   message: 没习惯咕嘟，却习惯了咕嘟
 
 "2026-12-13":
@@ -23,5 +23,5 @@
   message: 平平无奇的一天
 
 "2026-12-15":
-  rank: -1
-  message: 倒霉
+  rank: -3
+  message: 烂
