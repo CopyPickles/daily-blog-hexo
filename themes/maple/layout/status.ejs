@@ -3,7 +3,7 @@ var pad = function (n) { return (n < 10 ? '0' : '') + n; };
 var clampRank = function (n) { return Math.max(-5, Math.min(5, Math.round(n))); };
 var formatAvg = function (n) {
   if (n === null) return '—';
-  var value = n.toFixed(1);
+  var value = n.toFixed(2);
   return n > 0 ? '+' + value : value;
 };
 
